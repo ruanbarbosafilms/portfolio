@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" href="asset-98cd6906eb.png" />
+<title>Ruan Barbosa | Filmmaker em Fortaleza</title>
+<meta name="description" content="Portfólio de Ruan Barbosa, filmmaker e videomaker em Fortaleza. Captação, edição e cor cinematográfica para empresas que precisam vender mais." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050506; --bg2:#0c0d0f; --card:#15171b; --card2:#1d2026;
+    --ink:#ffffff; --muted:#b9bdc6; --faint:#878d98;
+    --gold:#b08a35; --gold-deep:#7d5f1e; --gold-light:#d9b96a; --graphite:#23262d;
+    --line:rgba(176,138,53,.30); --line-soft:rgba(255,255,255,.09);
+    --grad:linear-gradient(92deg,#d9b96a 0%,#b08a35 48%,#7d5f1e 100%);
+    --radius:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:"Manrope",system-ui,sans-serif;
+    overflow-x:clip; line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--gold);color:#171106}
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;cursor:pointer}
+  .display{font-family:"Unbounded","Arial Black",system-ui,sans-serif}
+  .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- grain + ambient ---------- */
+  .grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    animation:grain 7s steps(8) infinite}
+  @keyframes grain{0%,100%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+
+  /* ---------- loader ---------- */
+  #loader{position:fixed;inset:0;z-index:200;overflow:hidden;background:radial-gradient(ellipse at center,#101215 0%,#030304 70%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+    animation:loader-hide .6s ease 2.4s forwards}
+  #loader.done{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+  @keyframes loader-hide{to{opacity:0;visibility:hidden}}
+  .loader-logo{position:relative;text-align:center;width:min(52vw,240px);animation:loader-in .9s cubic-bezier(.2,.9,.25,1) both}
+  .loader-logo img{display:block;width:100%;height:auto}
+  @keyframes loader-in{from{opacity:0;transform:scale(.86);filter:blur(8px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:80;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(5,5,6,.68);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:66px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:900;font-size:1.02rem;letter-spacing:.02em;white-space:nowrap}
+  .brand img{display:block;height:40px;width:auto}
+  .foot .brand img{height:38px}
+  .brand em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand small{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-weight:600;font-size:.62rem;letter-spacing:.3em;color:var(--muted)}
+  .nav-links{display:flex;gap:34px;font-weight:600;font-size:.95rem;color:#e6e8ec}
+  @media(max-width:1120px){.nav-links{gap:22px;font-size:.9rem}}
+  .nav-links a{position:relative;padding:8px 2px}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:var(--grad);border-radius:2px;transition:width .3s}
+  .nav-links a:hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--grad);color:#171106;font-weight:800;
+    padding:14px 28px;border-radius:99px;border:0;font-size:1rem;min-height:48px;
+    box-shadow:0 8px 32px rgba(143,107,35,.45),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .25s,box-shadow .25s}
+  .btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 44px rgba(143,107,35,.65),inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn:active{transform:scale(.98)}
+  .btn.small{padding:11px 22px;min-height:44px;font-size:.94rem}
+  .btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(176,138,53,.35)}
+  @media(max-width:760px){.nav-links{display:none}.brand small{display:none}.brand{font-size:.92rem}.nav{gap:10px}.btn.small{padding:10px 16px;font-size:.88rem;white-space:nowrap}}
+
+
+  /* ---------- menu mobile (três barrinhas) ---------- */
+  .menu-btn{display:none;flex:0 0 auto;width:48px;height:48px;border-radius:14px;
+    border:1.5px solid var(--line);background:rgba(125,95,30,.12);
+    flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0;
+    transition:border-color .3s,background .3s}
+  .menu-btn span{display:block;width:22px;height:2.5px;border-radius:99px;background:#e8d5a3;
+    transition:transform .38s cubic-bezier(.2,.85,.3,1),opacity .25s,width .38s cubic-bezier(.2,.85,.3,1)}
+  .menu-btn[aria-expanded="true"]{border-color:rgba(217,185,106,.8);background:rgba(125,95,30,.28)}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0;width:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+  .mobile-menu{display:none}
+  @media(max-width:940px){
+    .nav-links{display:none}
+    .nav-cta{display:none}
+    .menu-btn{display:flex}
+    .mobile-menu{display:none;overflow:hidden;border-top:1px solid var(--line-soft)}
+    .mobile-menu.open{display:block;animation:menu-open .5s cubic-bezier(.2,.85,.3,1) both}
+    .mobile-menu.closing{animation:menu-close .34s cubic-bezier(.2,.85,.3,1) both}
+    @keyframes menu-open{from{max-height:0;opacity:0;transform:translateY(-10px)}to{max-height:460px;opacity:1;transform:none}}
+    @keyframes menu-close{from{max-height:460px;opacity:1;transform:none}to{max-height:0;opacity:0;transform:translateY(-10px)}}
+    .mobile-menu-inner{padding:10px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-menu a.mlink{display:flex;align-items:center;justify-content:space-between;
+      padding:15px 4px;font-weight:800;font-size:1.08rem;color:#e6e8ec;
+      border-bottom:1px solid var(--line-soft);transition:color .3s}
+    .mobile-menu a.mlink::after{content:"\2192";color:var(--gold);font-size:1rem}
+    .mobile-menu a.mlink:active{color:#e8d5a3}
+    .mobile-menu.open a.mlink{animation:menu-link-in .45s cubic-bezier(.2,.85,.3,1) backwards}
+    .mobile-menu.open a.mlink:nth-child(1){animation-delay:.06s}
+    .mobile-menu.open a.mlink:nth-child(2){animation-delay:.12s}
+    .mobile-menu.open a.mlink:nth-child(3){animation-delay:.18s}
+    .mobile-menu.open a.mlink:nth-child(4){animation-delay:.24s}
+    @keyframes menu-link-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .mobile-menu .btn{width:100%;justify-content:center;margin-top:18px;min-height:54px}
+    .mobile-menu.open .btn{animation:menu-link-in .45s cubic-bezier(.2,.85,.3,1) .3s backwards}
+  }
+
+  /* ---------- hero ---------- */
+  /* overflow-x clip + overflow-y visible: o degradê dourado atravessa a
+     fronteira hero -> trabalhos sem corte seco, sem gerar rolagem lateral */
+  .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:124px 0 116px;overflow-x:clip;overflow-y:visible;
+    background:linear-gradient(180deg,transparent 52%,var(--bg) 100%),
+               radial-gradient(1100px 620px at 78% -10%,rgba(125,95,30,.34),transparent 60%),
+               radial-gradient(900px 560px at 8% 108%,rgba(176,138,53,.20),transparent 60%),var(--bg)}
+  /* faixa de degradê centrada na fronteira: metade no hero, metade em
+     trabalhos, esmaecendo dos dois lados (segmentos seguem separados) */
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-170px;height:340px;
+    pointer-events:none;z-index:0;
+    /* elipse menor que a faixa: o brilho chega a zero antes das bordas,
+       então não nasce linha horizontal nem sobre os botões nem abaixo */
+    background:radial-gradient(58% 62% at 10% 50%,rgba(176,138,53,.20),transparent 72%),
+               linear-gradient(180deg,transparent,rgba(125,95,30,.08) 50%,transparent)}
+  .hero .orb-a{width:520px;height:520px;background:rgba(125,95,30,.30);top:-180px;right:-120px;animation:float 11s ease-in-out infinite}
+  .hero .orb-b{width:380px;height:380px;background:rgba(217,185,106,.16);bottom:-170px;left:-100px;animation:float 14s ease-in-out infinite reverse}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-34px)}}
+  .hero-inner{position:relative;z-index:4}
+  .hud{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.78rem;letter-spacing:.14em;color:var(--muted);margin-bottom:30px}
+  .rec{display:inline-flex;align-items:center;gap:8px;color:#ffb4c0}
+  .rec i{width:10px;height:10px;border-radius:50%;background:#ff3b57;box-shadow:0 0 12px #ff3b57;animation:blink 1.2s steps(2) infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .hero h1{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:900;line-height:.98;letter-spacing:-.01em;text-transform:uppercase}
+  .hero h1 .row{display:block;overflow:hidden;padding-bottom:.06em}
+  .hero h1 .row>span{display:inline-block;transform:translateY(112%);transition:transform 1s cubic-bezier(.16,.9,.24,1)}
+  body.ready .hero h1 .row>span{transform:translateY(0)}
+  .hero h1 .name1{font-size:clamp(3rem,12.5vw,8.6rem)}
+  /* animação dourada só dentro das letras de BARBOSA e FILMS:
+     background-clip:text recorta o degradê no desenho da letra,
+     sem tarja, borda ou sombra atrás do texto */
+  .hero h1 .name2{font-size:clamp(2.5rem,10.4vw,7.1rem);
+    background:linear-gradient(92deg,#7d5f1e 0%,#b08a35 22%,#e8d5a3 42%,#c9a24b 62%,#7d5f1e 82%,#b08a35 100%);
+    background-size:220% auto;animation:gold-flow 5.5s linear infinite;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .hero h1 .films{margin-top:.55em;font-size:clamp(1.05rem,3.2vw,1.85rem);font-weight:700;letter-spacing:.72em;
+    background:linear-gradient(92deg,#7d5f1e 0%,#b08a35 22%,#e8d5a3 42%,#c9a24b 62%,#7d5f1e 82%,#b08a35 100%);
+    background-size:220% auto;animation:gold-flow 5.5s linear infinite;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .hero p.lead{max-width:560px;margin-top:26px;font-size:clamp(1.05rem,2.6vw,1.28rem);color:#cfd3da}
+  .hero p.lead strong{color:#fff}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+
+  /* ---------- sections ---------- */
+  section{position:relative;padding:110px 0;overflow:clip}
+  section[id]{scroll-margin-top:72px}
+  /* continuação do degradê do hero: entra suave no topo de trabalhos e
+     dissipa, sem degrau de cor na fronteira entre os segmentos */
+  #trabalhos{background:radial-gradient(860px 300px at 10% 270px,rgba(176,138,53,.13),transparent 70%),
+    linear-gradient(180deg,transparent,rgba(125,95,30,.07) 170px,transparent 460px)}
+  .kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:99px;
+    padding:8px 18px;font-size:.74rem;font-weight:800;letter-spacing:.26em;color:#d9b96a;
+    background:rgba(125,95,30,.12);text-transform:uppercase}
+  .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+  h2{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;font-size:clamp(1.9rem,5.6vw,3.4rem);line-height:1.14;margin-top:24px;letter-spacing:-.01em}
+  h2 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:1.08rem;max-width:620px;margin-top:18px}
+  .center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+
+  /* reveal */
+  @supports (animation-timeline:view()){
+    .rv{animation:rv-in linear backwards;animation-timeline:view();animation-range:entry 0% entry 62%}
+    .rv.d1{animation-range:entry 6% entry 68%}
+    .rv.d2{animation-range:entry 12% entry 74%}
+    .rv.d3{animation-range:entry 18% entry 80%}
+    @keyframes rv-in{from{opacity:.14;transform:translateY(46px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+  }
+
+  /* ---------- showreel screen ---------- */
+  .screen{position:relative;margin-top:54px;border-radius:26px;overflow:hidden;aspect-ratio:16/8.2;
+    border:1px solid var(--line);box-shadow:0 40px 110px rgba(0,0,0,.6),0 0 70px rgba(125,95,30,.22);cursor:pointer;background:#0a0b0d}
+  @media(max-width:760px){.screen{aspect-ratio:16/11}}
+  /* vídeo local do trabalho como fundo do card/tela (clique abre o modal);
+     a capa aparece de imediato e a prévia roda muda quando está visível */
+  .video-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    border:0;pointer-events:none;background:#000}
+  .video-shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,.38),transparent 24%,transparent 58%,rgba(3,3,4,.82) 96%)}
+  .screen .corner{position:absolute;width:26px;height:26px;border:2px solid rgba(255,255,255,.55);z-index:3}
+  .corner.tl{top:16px;left:16px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+  .corner.tr{top:16px;right:16px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}
+  .corner.bl{bottom:16px;left:16px;border-right:0;border-top:0;border-radius:0 0 0 6px}
+  .corner.br{bottom:16px;right:16px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+  .screen-hud{position:absolute;top:20px;left:56px;right:56px;z-index:3;display:flex;justify-content:space-between;gap:14px;
+    font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.74rem;letter-spacing:.16em;color:rgba(255,255,255,.85)}
+  .screen-title{position:absolute;left:0;right:0;bottom:34px;z-index:3;text-align:left;padding:0 34px}
+  .screen-title .t{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,3.6rem);letter-spacing:.06em;
+    text-shadow:0 6px 40px rgba(0,0,0,.7)}
+  .screen-title .s{color:#e6e8ec;font-weight:600;margin-top:8px;font-size:clamp(.9rem,2.4vw,1.05rem)}
+  .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;width:78px;height:78px;border-radius:50%;
+    border:1.5px solid rgba(255,255,255,.5);background:rgba(125,95,30,.34);backdrop-filter:blur(6px);
+    display:grid;place-items:center;transition:transform .3s,background .3s}
+  .play::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid rgba(176,138,53,.8);animation:play-pulse 2.2s ease-out infinite}
+  @keyframes play-pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.55);opacity:0}}
+  .screen:hover .play{transform:translate(-50%,-50%) scale(1.1);background:rgba(143,107,35,.55)}
+  .play svg{width:34px;height:34px;fill:#fff;margin-left:5px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+
+  /* ---------- work frames ---------- */
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:64px}
+  .chip{border:1.5px solid var(--line);background:transparent;color:#e6e8ec;font-weight:700;font-size:.92rem;
+    padding:10px 20px;border-radius:99px;min-height:44px;transition:all .25s}
+  .chip:hover{border-color:var(--gold)}
+  .chip.on{background:var(--grad);color:#171106;border-color:transparent;box-shadow:0 8px 26px rgba(143,107,35,.45)}
+  .frames{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 18px;margin-top:26px}
+  .frames .frame{flex:0 1 calc((100% - 36px)/3);width:auto}
+  @media(max-width:980px){.frames{gap:12px}.frames .frame{flex-basis:calc((100% - 12px)/2)}}
+  .frame{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:9/14.5;border:1px solid var(--line-soft);
+    cursor:pointer;transform-style:preserve-3d;transition:opacity .45s,transform .45s;background:#101215;text-align:left;color:var(--ink);padding:0;width:100%}
+  .frame.hide{display:none}
+  .frames.in .frame{animation:frame-in .8s cubic-bezier(.2,.85,.3,1) backwards}
+  .frames.in .frame:nth-child(2){animation-delay:.1s}
+  .frames.in .frame:nth-child(3){animation-delay:.2s}
+  .frames.in .frame:nth-child(4){animation-delay:.3s}
+  .frames.in .frame:nth-child(5){animation-delay:.4s}
+  .frames.in .frame:nth-child(6){animation-delay:.5s}
+  @keyframes frame-in{from{opacity:0;transform:translateY(46px) scale(.97)}to{opacity:1;transform:none}}
+  .frame-meta{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:52px 18px 18px;
+    background:linear-gradient(180deg,transparent,rgba(3,3,4,.88) 55%)}
+  .frame-tag{display:inline-block;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.64rem;letter-spacing:.22em;font-weight:600;
+    color:#e8d5a3;border:1px solid rgba(217,185,106,.45);border-radius:99px;padding:4px 11px;background:rgba(125,95,30,.28)}
+  .frame h3{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;font-size:1.02rem;line-height:1.3;margin-top:12px}
+  .frame p{color:#c6cbd3;font-size:.88rem;margin-top:6px;line-height:1.45}
+  .frame .views{margin-top:12px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.72rem;line-height:1.55;color:var(--gold);letter-spacing:.02em;font-weight:600}
+  .screen-metrics{margin-top:10px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.76rem;letter-spacing:.06em;color:var(--gold-light);font-weight:600}
+  .frame-play{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;border-radius:50%;
+    background:rgba(8,8,10,.55);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;backdrop-filter:blur(5px);
+    transition:transform .3s,background .3s}
+  .frame:hover .frame-play{transform:scale(1.14);background:rgba(143,107,35,.65)}
+  .frame-play svg{width:16px;height:16px;fill:#fff;margin-left:2px}
+  .frame-rec{position:absolute;top:22px;left:18px;z-index:3;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.66rem;letter-spacing:.2em;color:rgba(255,255,255,.85);display:flex;align-items:center;gap:7px}
+  .frame-rec i{width:8px;height:8px;border-radius:50%;background:#ff3b57;box-shadow:0 0 10px #ff3b57;animation:blink 1.2s steps(2) infinite}
+  .work-note{margin-top:26px;color:var(--faint);font-size:.92rem;display:flex;gap:10px;align-items:center}
+  .work-note::before{content:"";flex:0 0 34px;height:1.5px;background:var(--gold);border-radius:2px}
+
+  /* ---------- proof ---------- */
+  .proof{background:linear-gradient(180deg,var(--bg),transparent 200px,transparent calc(100% - 200px),var(--bg)),
+               radial-gradient(900px 520px at 50% 0%,rgba(125,95,30,.22),transparent 65%),var(--bg2)}
+  .proof-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  @media(max-width:860px){.proof-grid{grid-template-columns:1fr;gap:40px}}
+  .big-number{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(3.4rem,11vw,6.4rem);line-height:1;
+    background:linear-gradient(92deg,#fff,#c9a24b 60%,#7d5f1e);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 34px rgba(176,138,53,.3))}
+  .proof .unit{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;letter-spacing:.3em;font-size:.85rem;color:#d9b96a;margin-top:14px}
+  .proof-card{background:linear-gradient(165deg,var(--card2),var(--card));border:1px solid var(--line);
+    border-radius:var(--radius);padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .proof-card h3{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.35}
+  .proof-card p{color:var(--muted);margin-top:14px}
+  .proof-card .who{margin-top:22px;display:flex;align-items:center;gap:14px}
+  .avatar{width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;
+    font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:900;font-size:1.05rem;color:#171106;box-shadow:0 8px 24px rgba(143,107,35,.5)}
+  .who b{display:block}.who span{color:var(--muted);font-size:.9rem}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:linear-gradient(165deg,rgba(29,32,38,.85),rgba(18,20,24,.9));border:1px solid var(--line-soft);
+    border-radius:var(--radius);padding:34px 30px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+  .step:hover{transform:translateY(-6px);border-color:var(--line)}
+  /* números em traço único (SVG): sem as linhas internas que o
+     contorno da fonte criava no 2 e no 3, limpos igual ao 1 */
+  .step .num{font-size:3.6rem;line-height:1;color:rgba(190,150,62,.92)}
+  .step .num svg{display:block;height:1em;width:auto;overflow:visible}
+  .step .num svg ellipse,.step .num svg path{fill:none;stroke:currentColor;stroke-width:2.6;
+    stroke-linecap:round;stroke-linejoin:round}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .step h3{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;font-size:1.12rem;margin-top:20px;line-height:1.4}
+  .step p{color:var(--muted);margin-top:12px;font-size:.98rem}
+  .step::after{content:"";position:absolute;right:-46px;top:-46px;width:130px;height:130px;border-radius:50%;
+    background:radial-gradient(circle,rgba(176,138,53,.35),transparent 70%)}
+
+  /* ---------- pricing ---------- */
+  .pricing{background:linear-gradient(180deg,var(--bg),transparent 220px),
+               radial-gradient(1000px 560px at 50% -6%,rgba(125,95,30,.26),transparent 62%)}
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:60px;align-items:stretch}
+  @media(max-width:940px){.plans{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}}
+  .plan{border:1px solid rgba(176,138,53,.55);
+    background:linear-gradient(170deg,#2a2110,#1d2026 62%);
+    border-radius:26px;padding:38px 32px;display:flex;flex-direction:column;position:relative;
+    box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 64px rgba(143,107,35,.3);
+    transition:transform .35s,border-color .35s,box-shadow .35s}
+  .plan::before{content:"";position:absolute;top:0;left:24px;right:24px;height:3px;
+    border-radius:0 0 99px 99px;background:var(--grad);box-shadow:0 0 16px rgba(176,138,53,.65)}
+  .plan:hover{transform:translateY(-8px);border-color:rgba(217,185,106,.8);
+    box-shadow:0 40px 96px rgba(0,0,0,.58),0 0 76px rgba(143,107,35,.42)}
+  .plan .plan-name{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;font-size:1.18rem;line-height:1.4;min-height:2.8em}
+  .plan .plan-desc{color:var(--muted);font-size:.96rem;margin-top:10px;min-height:3.1em}
+  .plan-scope{margin-top:26px;padding:20px 0 22px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+  .plan-scope b{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(1.55rem,3.4vw,2rem);line-height:1.15;display:block;
+    background:linear-gradient(180deg,#fff,#e8d5a3);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .plan-scope span{display:block;margin-top:7px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.7rem;letter-spacing:.24em;color:#d9b96a;font-weight:600}
+  .plan ul{list-style:none;margin:26px 0 22px;display:grid;gap:13px}
+  .plan-for{color:var(--faint);font-size:.92rem;line-height:1.55;margin-bottom:28px}
+  .plan-for b{color:#e8d5a3;font-weight:700}
+  .plan li{display:flex;gap:12px;align-items:flex-start;color:#e8eaee;font-size:.97rem}
+  .plan li svg{flex:0 0 21px;width:21px;height:21px;margin-top:1px}
+  .plan .btn{margin-top:auto;justify-content:center;width:100%}
+  .plans-note{text-align:center;color:var(--faint);margin-top:34px;font-size:.94rem}
+  /* Story Maker: faixa premium de largura total abaixo dos três formatos */
+  .plan-wide{grid-column:1/-1}
+  @media(min-width:941px){
+    .plan-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:56px}
+    .plan-wide .plan-name,.plan-wide .plan-desc,.plan-wide .plan-scope,.plan-wide .btn{grid-column:1}
+    .plan-wide .plan-name,.plan-wide .plan-desc{min-height:0}
+    .plan-wide ul{grid-column:2;grid-row:1/span 3;margin-top:6px}
+    .plan-wide .plan-for{grid-column:2;align-self:center;margin-bottom:0}
+    .plan-wide .btn{align-self:center;margin-top:0}
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:56px;align-items:center}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:48px}}
+  .orbit-box{position:relative;aspect-ratio:1;max-width:470px;margin:0 auto;width:min(100%,calc(100vw - 130px))}
+  .orbit{position:absolute;border:1.5px solid rgba(176,138,53,.35);border-radius:50%;inset:6%}
+  .orbit.o2{inset:22%;border-color:rgba(176,138,53,.22)}
+  .orbit-spin{position:absolute;inset:6%;animation:orbit 16s linear infinite}
+  .orbit-spin.s2{inset:22%;animation-duration:11s;animation-direction:reverse}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  .orbit-tag{position:absolute;transform:translate(-50%,-50%);background:#1a1c21;border:1px solid var(--line);
+    color:#e8d5a3;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.68rem;letter-spacing:.14em;font-weight:600;
+    padding:7px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,#d9b96a,#8f6b23 55%,#4a380f);
+    display:grid;place-items:center;box-shadow:0 0 80px rgba(143,107,35,.65),inset 0 -14px 34px rgba(0,0,0,.4)}
+  .orbit-core span{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:900;font-size:clamp(1.5rem,5vw,2.2rem);color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.45)}
+  .about-photo{position:relative;max-width:640px;width:100%;margin:0 auto;z-index:0}
+  .about-photo::before{content:"";position:absolute;inset:20px -20px -20px 20px;border:1.5px solid rgba(176,138,53,.38);border-radius:28px;z-index:-1}
+  .about-photo::after{content:"";position:absolute;inset:auto -70px -70px auto;width:240px;height:240px;border-radius:50%;
+    background:radial-gradient(circle,rgba(176,138,53,.30),transparent 70%);z-index:-1;pointer-events:none}
+  .about-photo img{display:block;width:100%;height:auto;
+    border-radius:26px;border:1px solid var(--line);
+    box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 64px rgba(125,95,30,.22)}
+  .about-photo-tag{position:absolute;top:18px;left:18px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    font-size:.66rem;letter-spacing:.22em;font-weight:600;color:#e8d5a3;
+    border:1px solid rgba(217,185,106,.45);border-radius:99px;padding:7px 14px;
+    background:rgba(5,5,6,.38);backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
+  .about-photo-plate{position:absolute;left:18px;bottom:18px;display:flex;flex-direction:column;gap:3px;
+    padding:16px 22px;border-radius:16px;border:1px solid rgba(217,185,106,.35);
+    background:rgba(5,5,6,.38);backdrop-filter:blur(20px) saturate(1.25);-webkit-backdrop-filter:blur(20px) saturate(1.25);
+    box-shadow:0 18px 44px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+  .about-photo-plate b{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:.02em}
+  .about-photo-plate span{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.66rem;letter-spacing:.3em;color:#d9b96a;font-weight:600}
+  @media(max-width:520px){.about-photo::before{inset:14px -8px -14px 14px}
+    .about-photo-tag{top:12px;left:12px}
+    .about-photo-plate{left:12px;bottom:12px;padding:12px 16px}}
+  /* etapas em linha, abaixo da foto e do texto */
+  .timeline{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .tl{position:relative;padding:28px 4px 0 0;border-top:1px solid var(--line)}
+  .tl .when{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.76rem;letter-spacing:.18em;color:#d9b96a;font-weight:600}
+  .tl .dotline{position:absolute;top:-6px;left:0}
+  .tl .dotline i{display:block;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+  .tl h4{font-size:1.06rem;font-weight:800;margin-top:14px}
+  .tl p{color:var(--muted);font-size:.95rem;margin-top:6px}
+  @media(max-width:760px){
+    .timeline{grid-template-columns:1fr;gap:0;margin-top:52px}
+    .tl{padding:24px 0 24px}
+    .tl:last-child{padding-bottom:0}
+  }
+
+  /* ---------- final CTA ---------- */
+  .final{text-align:center;overflow:hidden;
+    background:linear-gradient(180deg,var(--bg),transparent 240px),
+               radial-gradient(900px 560px at 50% 118%,rgba(143,107,35,.42),transparent 62%),var(--bg2)}
+  .final h2{font-size:clamp(2.6rem,9vw,5.6rem);font-weight:900;text-transform:uppercase;line-height:1.04}
+  .final h2 .grad{white-space:nowrap}
+  .final .handle{margin-top:30px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em;color:var(--muted);font-size:.95rem}
+  .final .handle b{color:#e8d5a3}
+  .final .btn{margin-top:38px;font-size:1.08rem;padding:18px 42px}
+  footer{border-top:1px solid var(--line-soft);padding:34px 0 44px;color:var(--faint);font-size:.9rem}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot .brand{font-size:.92rem;color:var(--ink)}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:120;display:none;place-items:center;padding:20px;
+    background:rgba(3,3,4,.82);backdrop-filter:blur(10px)}
+  .modal.open{display:grid}
+  .modal-card{position:relative;width:min(880px,100%);max-height:calc(100svh - 40px);overflow-y:auto;
+    display:grid;grid-template-columns:minmax(280px,392px) 1fr;
+    background:linear-gradient(170deg,#1e2127,#0c0d0f);border:1px solid var(--line);
+    border-radius:26px;box-shadow:0 50px 140px rgba(0,0,0,.7),0 0 80px rgba(125,95,30,.3);
+    animation:modal-in .45s cubic-bezier(.2,.9,.3,1.2) both}
+  @keyframes modal-in{from{opacity:0;transform:translateY(36px) scale(.96)}to{opacity:1;transform:none}}
+  .modal-embed{position:relative;aspect-ratio:9/16;max-height:calc(100svh - 42px);background:#000;overflow:hidden}
+  .modal-embed video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:block}
+  .modal-card.wide{width:min(1040px,100%);grid-template-columns:minmax(340px,1.35fr) .85fr}
+  .modal-card.wide .modal-embed{aspect-ratio:16/9}
+  .modal-body{padding:44px 38px 38px;align-self:center}
+  .modal-body h3{font-family:"Unbounded","Arial Black",system-ui,sans-serif;font-weight:700;font-size:1.55rem;line-height:1.35;margin-top:16px}
+  .modal-views{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.8rem;line-height:1.55;letter-spacing:.04em;color:var(--gold);font-weight:600;margin-top:14px}
+  .modal-body p{color:var(--muted);margin-top:14px;max-width:600px}
+  .modal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .modal-close{position:absolute;top:16px;right:16px;z-index:5;width:46px;height:46px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.35);background:rgba(8,8,10,.72);color:#fff;font-size:1.15rem;display:grid;place-items:center}
+  .modal-close:hover{background:rgba(143,107,35,.85)}
+  @media(max-width:720px){
+    .modal{padding:14px}
+    .modal-card,.modal-card.wide{grid-template-columns:1fr;max-height:calc(100svh - 28px)}
+    .modal-embed{width:min(100%,348px);margin:0 auto;aspect-ratio:9/16;max-height:none}
+    .modal-card.wide .modal-embed{width:100%;aspect-ratio:16/9}
+    .modal-body{padding:26px 24px 30px}
+  }
+
+
+  /* ---------- animações incrementadas: site inteiro em movimento ---------- */
+  #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;opacity:.55}
+  .brand em{background-size:220% auto;animation:gold-flow 5s linear infinite}
+  .nav-links a{transition:color .3s}
+  .nav-links a:hover,.nav-links a.active{color:#e8d5a3}
+  .nav-links a.active::after{width:100%}
+  @keyframes gold-flow{to{background-position:220% center}}
+  h2 .grad,.final h2 .grad{background-size:220% auto;animation:gold-flow 6s linear infinite}
+  .btn{position:relative;overflow:hidden;isolation:isolate}
+  .btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;z-index:1;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-22deg);transition:left .65s ease}
+  .btn:hover::after{left:125%}
+  .btn.ghost::after{background:linear-gradient(100deg,transparent,rgba(217,185,106,.28),transparent)}
+  .kicker{animation:kicker-glow 3.4s ease-in-out infinite}
+  .kicker::before{animation:dot-pulse 1.8s ease-in-out infinite}
+  @keyframes kicker-glow{0%,100%{box-shadow:0 0 0 rgba(176,138,53,0)}50%{box-shadow:0 0 26px rgba(176,138,53,.35)}}
+  @keyframes dot-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.55);opacity:.65}}
+
+  /* hero: entrada escalonada + parallax */
+  .hero-inner{transform:translate3d(var(--px,0px),calc(var(--py,0px) + var(--sy,0px)),0);opacity:var(--hero-o,1);will-change:transform,opacity}
+  .hud{animation:hero-up .9s cubic-bezier(.2,.85,.3,1) 1.25s backwards}
+  .hero p.lead{animation:hero-up .9s cubic-bezier(.2,.85,.3,1) 1.95s backwards}
+  .hero-ctas{animation:hero-up .9s cubic-bezier(.2,.85,.3,1) 2.15s backwards}
+  @keyframes hero-up{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes rule-draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .hero .orb-a{animation:float 11s ease-in-out infinite,orb-drift 17s ease-in-out infinite alternate}
+  .hero .orb-b{animation:float 14s ease-in-out infinite reverse,orb-drift 21s ease-in-out infinite alternate-reverse}
+  @keyframes orb-drift{from{margin-left:0}to{margin-left:90px}}
+
+  /* tela destaque + frames */
+  .screen .video-bg,.frame .video-bg{transition:transform 1.2s cubic-bezier(.2,.85,.3,1)}
+  .screen:hover .video-bg{transform:scale(1.045)}
+  .frame:hover .video-bg{transform:scale(1.07)}
+  .screen .corner{transition:all .45s cubic-bezier(.2,.85,.3,1)}
+  .screen:hover .corner.tl{top:10px;left:10px}.screen:hover .corner.tr{top:10px;right:10px}
+  .screen:hover .corner.bl{bottom:10px;left:10px}.screen:hover .corner.br{bottom:10px;right:10px}
+  .screen-title{transition:transform .5s cubic-bezier(.2,.85,.3,1)}
+  .screen:hover .screen-title{transform:translateY(-8px)}
+  .screen-title .t{background:linear-gradient(92deg,#fff,#e8d5a3,#fff);background-size:220% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;animation:gold-flow 6s linear infinite}
+  .frame{transition:opacity .45s,transform .45s,border-color .4s,box-shadow .4s}
+  .frame:hover{border-color:var(--line);box-shadow:0 34px 80px rgba(0,0,0,.6),0 0 54px rgba(143,107,35,.35)}
+  .frame-meta{transition:transform .5s cubic-bezier(.2,.85,.3,1)}
+  .frame:hover .frame-meta{transform:translateY(-8px)}
+  .frame .views{transition:letter-spacing .45s}
+  .frame:hover .views{letter-spacing:.06em}
+  .frame.pop{animation:frame-pop .55s cubic-bezier(.2,.85,.3,1) backwards}
+  @keyframes frame-pop{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
+  .chip{transition:all .25s,transform .25s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip:active{transform:scale(.96)}
+  .work-note a{color:#e8d5a3;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .work-note a:hover{color:#fff}
+
+  /* prova */
+  .big-number{background-size:220% auto;animation:gold-flow 6s linear infinite}
+  .proof-card{transition:transform .4s,box-shadow .4s;will-change:transform}
+  .proof-card:hover{box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 64px rgba(143,107,35,.32)}
+  .avatar{animation:avatar-pulse 3s ease-in-out infinite}
+  @keyframes avatar-pulse{0%,100%{box-shadow:0 8px 24px rgba(143,107,35,.5)}50%{box-shadow:0 8px 38px rgba(176,138,53,.85)}}
+
+  /* spotlight que segue o mouse nos cards */
+  .step{background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(217,185,106,.16),transparent 65%),linear-gradient(165deg,rgba(29,32,38,.85),rgba(18,20,24,.9))}
+  .plan{background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(217,185,106,.16),transparent 65%),linear-gradient(170deg,#2a2110,#1d2026 62%)}
+  .proof-card{background-image:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(217,185,106,.16),transparent 65%),linear-gradient(165deg,var(--card2),var(--card))}
+  .step .num{transition:color .45s}
+  .step:hover .num{color:#e0c078}
+  .step::before{content:"";position:absolute;top:0;left:0;height:3px;width:0;background:var(--grad);
+    box-shadow:0 0 16px rgba(176,138,53,.8);transition:width .7s cubic-bezier(.2,.85,.3,1)}
+  .step:hover::before{width:100%}
+
+  /* serviços: borda e selo vivos */
+  .plan::before{background-size:220% auto;animation:gold-flow 4.5s linear infinite}
+  .plan-scope b{background-size:220% auto;animation:gold-flow 6s linear infinite}
+  .plan li svg{transition:transform .35s}
+  .plan:hover li svg{transform:scale(1.18) rotate(-6deg)}
+  .plan .plan-name{transition:letter-spacing .4s}
+  .plan:hover .plan-name{letter-spacing:.015em}
+
+  /* sobre: foto com zoom lento, placas flutuando, linha desenhando */
+  .photo-clip{overflow:hidden;border-radius:26px;border:1px solid var(--line);
+    box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 64px rgba(125,95,30,.22)}
+  .about-photo img{border:0;border-radius:0;box-shadow:none;transform:scale(1.02);
+    transition:transform 1.4s cubic-bezier(.2,.85,.3,1)}
+  .about-photo:hover img{transform:scale(1.09)}
+  .about-photo::before{animation:frame-breathe 6s ease-in-out infinite}
+  @keyframes frame-breathe{0%,100%{transform:translate(0,0)}50%{transform:translate(7px,7px)}}
+  .about-photo-tag{animation:float 7s ease-in-out infinite}
+  .about-photo-plate{animation:float 8.5s ease-in-out infinite reverse}
+  .tl::before{content:"";position:absolute;top:-1.5px;left:0;height:2.5px;width:100%;background:var(--grad);
+    box-shadow:0 0 14px rgba(176,138,53,.75);transform:scaleX(0);transform-origin:left;
+    transition:transform 1.3s cubic-bezier(.2,.85,.3,1)}
+  .tl.in::before{transform:scaleX(1)}
+  .tl:nth-child(2)::before{transition-delay:.25s}.tl:nth-child(3)::before{transition-delay:.5s}
+  .tl .dotline i{animation:dot-pulse 2.2s ease-in-out infinite}
+  .tl:nth-child(2) .dotline i{animation-delay:.35s}.tl:nth-child(3) .dotline i{animation-delay:.7s}
+  .tl h4,.tl p{transition:transform .45s}
+  .tl:hover h4,.tl:hover p{transform:translateX(6px)}
+
+  /* final + pirâmide de contatos */
+  .final::before{content:"";position:absolute;left:50%;bottom:-320px;width:760px;height:760px;border-radius:50%;
+    transform:translateX(-50%);pointer-events:none;
+    background:radial-gradient(circle,rgba(176,138,53,.30),transparent 65%);
+    animation:final-glow 6s ease-in-out infinite}
+  @keyframes final-glow{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.14)}}
+  .final .wrap{position:relative;z-index:2}
+  .contacts{max-width:760px;margin:52px auto 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .contacts-label{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.7rem;letter-spacing:.34em;
+    color:var(--faint);font-weight:600;display:flex;align-items:center;gap:14px}
+  .contacts-label::before,.contacts-label::after{content:"";width:44px;height:1.5px;background:var(--grad);border-radius:2px}
+  .contact{display:flex;align-items:center;gap:16px;text-align:left;
+    padding:18px 26px;border-radius:20px;border:1px solid var(--line);
+    background:linear-gradient(165deg,rgba(29,32,38,.88),rgba(12,13,15,.92));
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 22px 54px rgba(0,0,0,.45);
+    transition:transform .4s cubic-bezier(.2,.85,.3,1),border-color .4s,box-shadow .4s}
+  a.contact:hover{transform:translateY(-5px);border-color:rgba(217,185,106,.85);
+    box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 48px rgba(143,107,35,.4)}
+  .contact-top{width:min(100%,430px);justify-content:center}
+  .contact-row{display:grid;grid-template-columns:1fr 1.35fr;gap:14px;width:100%}
+  .contact .cicon{flex:0 0 48px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    background:var(--grad);box-shadow:0 10px 28px rgba(143,107,35,.5);transition:transform .4s}
+  a.contact:hover .cicon{transform:scale(1.1) rotate(-6deg)}
+  .contact .cicon svg{width:23px;height:23px;fill:#171106}
+  .contact .clabel{display:block;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    font-size:.64rem;letter-spacing:.3em;color:#d9b96a;font-weight:600}
+  .contact .cvalue{display:block;margin-top:4px;font-weight:800;font-size:1.04rem;line-height:1.3;overflow-wrap:anywhere}
+  .contact .carrow{margin-left:auto;flex:0 0 auto;color:var(--gold);transition:transform .4s}
+  a.contact:hover .carrow{transform:translate(4px,-4px)}
+  .final .place-line{margin-top:30px;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;
+    letter-spacing:.22em;color:var(--faint);font-size:.8rem}
+  @media(max-width:640px){
+    .contact-row{grid-template-columns:1fr}
+    .contact-top{width:100%}
+    .contact{padding:16px 20px}
+    .contact .cvalue{font-size:.98rem}
+  }
+
+  /* reveal: fallback para navegadores sem animation timeline */
+  @supports not (animation-timeline:view()){
+    .rv{opacity:0;transform:translateY(46px);filter:blur(5px);
+      transition:opacity .9s cubic-bezier(.2,.85,.3,1),transform .9s cubic-bezier(.2,.85,.3,1),filter .9s}
+    .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+    .rv.in{opacity:1;transform:none;filter:blur(0)}
+  }
+
+
+  /* ---------- otimização mobile: toque, respiro e animação leve ---------- */
+  a,button,.screen,.frame{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  @media(hover:none){
+    .btn:hover,.plan:hover,.step:hover,a.contact:hover,.chip:hover{transform:none}
+    .frame:hover .frame-meta,.screen:hover .screen-title,.tl:hover h4,.tl:hover p{transform:none}
+    .frame:hover .video-bg,.screen:hover .video-bg{transform:none}
+    .about-photo:hover img{transform:scale(1.02)}
+    .btn:active,.chip:active,a.contact:active{transform:scale(.98)}
+  }
+  @media(max-width:940px){
+    .plan .plan-name,.plan .plan-desc{min-height:0}
+  }
+  @media(max-width:760px){
+    .wrap{padding:0 20px}
+    section{padding:78px 0}
+    .sub{font-size:1rem}
+    .kicker{font-size:.68rem;letter-spacing:.2em;padding:7px 14px;max-width:100%}
+    .nav{height:60px}
+    .brand{font-size:.88rem;padding:12px 0}
+    .brand img{height:32px}
+    .foot .brand img{height:34px}
+    .btn.small{min-height:46px;padding:10px 14px;font-size:.84rem}
+    .hero{padding:100px 0 92px;min-height:auto}
+    .hero::after{bottom:-120px;height:240px}
+    .hud{gap:8px 16px;font-size:.72rem;margin-bottom:24px}
+    .hero p.lead{margin-top:20px}
+    .hero-ctas{gap:10px;margin-top:30px}
+    .hero-ctas .btn{flex:1 1 150px;justify-content:center;min-height:54px;padding:14px 12px;gap:8px;font-size:.94rem;white-space:nowrap}
+    .screen{margin-top:40px;border-radius:20px}
+    .screen-hud{left:20px;right:20px;top:16px;font-size:.66rem;letter-spacing:.12em}
+    .screen-hud .tc{display:none}
+    .screen .corner{width:20px;height:20px}
+    .corner.tl{top:12px;left:12px}.corner.tr{top:12px;right:12px}
+    .corner.bl{bottom:12px;left:12px}.corner.br{bottom:12px;right:12px}
+    .screen-title{padding:0 20px;bottom:22px}
+    .screen-title .t{font-size:clamp(1.45rem,7.4vw,2rem)}
+    .play{width:64px;height:64px}
+    .filters{gap:8px;margin-top:44px}
+    .chip{flex:1 1 auto;min-height:48px;padding:10px 8px;font-size:.86rem}
+    .frames{gap:12px;margin-top:20px}
+    .frame{border-radius:16px}
+    .frame-meta{padding:44px 12px 13px}
+    .frame-tag{font-size:.56rem;letter-spacing:.12em;padding:3px 8px}
+    .frame h3{font-size:.9rem;margin-top:9px}
+    .frame p{font-size:.79rem;margin-top:4px}
+    .frame .views{font-size:.62rem;letter-spacing:0;margin-top:9px}
+    .frame-rec{top:13px;left:12px;font-size:.6rem}
+    .work-note{align-items:flex-start;font-size:.88rem}
+    .work-note::before{margin-top:11px;flex-basis:24px}
+    .proof-card{padding:28px 24px}
+    .steps{gap:14px;margin-top:42px}
+    .step{padding:28px 24px}
+    .step .num{font-size:2.7rem}
+    .plans{gap:16px;margin-top:44px}
+    .plan{padding:30px 24px;border-radius:22px}
+    .plan .btn{min-height:54px}
+    .about-photo-plate{max-width:calc(100% - 24px)}
+    .about-photo-plate b{font-size:1rem}
+    .about-photo-plate span{font-size:.6rem;letter-spacing:.18em}
+    .about-photo-tag{font-size:.6rem;letter-spacing:.16em}
+    .final h2{font-size:clamp(2rem,10.6vw,3.6rem)}
+    .final .btn{width:min(100%,340px);justify-content:center;padding:18px 24px}
+    .contacts{margin-top:42px}
+    .contact{min-height:76px;gap:12px}
+    .contact .cicon{flex-basis:44px;width:44px;height:44px}
+    .contact-row .contact:last-child .cvalue{font-size:.9rem;letter-spacing:-.01em}
+    .modal-close{width:48px;height:48px}
+    .modal-body h3{font-size:1.3rem}
+    .modal-actions .btn{flex:1 1 140px;justify-content:center;min-height:50px}
+    footer{padding:28px 0 38px}
+    .foot{gap:8px 16px}
+  }
+  @media(max-width:380px){
+    .wrap{padding:0 16px}
+    .brand{font-size:.82rem}
+    .btn.small{font-size:.8rem;padding:10px 12px}
+    .hero h1 .name1{font-size:clamp(2.6rem,13.5vw,3.2rem)}
+    .hero h1 .name2{font-size:clamp(2.15rem,11.2vw,2.7rem)}
+    .frame p{font-size:.74rem;line-height:1.35}
+    .contact{padding:14px 16px}
+    .contact .cvalue{font-size:.93rem}
+  }
+  /* celular: mesmo visual, menos custo de pintura */
+  @media(pointer:coarse){
+    .grain{animation:none;opacity:.035}
+    header{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    .contact,.about-photo-tag,.about-photo-plate{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .orb{filter:blur(58px)}
+    .hero .orb-a{width:340px;height:340px;animation:float 11s ease-in-out infinite}
+    .hero .orb-b{width:260px;height:260px;bottom:-120px;animation:float 14s ease-in-out infinite reverse}
+    h2 .grad,.plan-scope b,.big-number,.screen-title .t,.plan::before{animation:none}
+    @keyframes rv-in{from{opacity:.2;transform:translateY(28px)}to{opacity:1;transform:none}}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+    html{scroll-behavior:auto}
+    .rv{animation:none!important;opacity:1;transform:none}
+    .hero h1 .row>span{transform:none}
+    #loader{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-logo">
+    <img src="asset-98cd6906eb.png" alt="" width="479" height="362" />
+  </div>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#topo" aria-label="Ruan Barbosa Films: início"><img src="asset-23d5a3c228.png" alt="Ruan Barbosa Films" width="1409" height="362" /></a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#processo">Processo</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">Sobre</a>
+    </nav>
+    <a class="btn small nav-cta" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Solicitar orçamento pelo WhatsApp">Solicitar orçamento</a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação principal">
+    <div class="mobile-menu-inner">
+      <a class="mlink" href="#trabalhos">Trabalhos</a>
+      <a class="mlink" href="#processo">Processo</a>
+      <a class="mlink" href="#servicos">Serviços</a>
+      <a class="mlink" href="#sobre">Sobre</a>
+      <a class="btn" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Solicitar orçamento pelo WhatsApp">Solicitar orçamento</a>
+    </div>
+  </nav>
+</header>
+
+<main id="topo">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="orb orb-a"></div><div class="orb orb-b"></div>
+    <div class="wrap hero-inner">
+      <div class="hud">
+        <span class="rec"><i></i>REC</span>
+        <span class="tc" data-tc>00:00:00:00</span>
+        <span>4K · LOG</span>
+        <span>FORTALEZA · CE</span>
+      </div>
+      <h1 aria-label="Ruan Barbosa Films">
+        <span class="row" aria-hidden="true"><span class="name1">Ruan</span></span>
+        <span class="row" aria-hidden="true"><span class="name2">Barbosa</span></span>
+        <span class="row" aria-hidden="true"><span class="films">Films</span></span>
+      </h1>
+      <p class="lead">Produção audiovisual para empresas que precisam <strong>vender mais</strong>. Captação no seu negócio, edição precisa e cor cinematográfica, com conteúdo pronto para publicar e reter a atenção do público.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#trabalhos">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="#171106" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>
+          Ver trabalhos
+        </a>
+        <a class="btn ghost" href="#servicos">Ver serviços</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRABALHOS -->
+  <section id="trabalhos">
+    <div class="wrap">
+      <div class="rv"><span class="kicker">Trabalhos</span></div>
+      <h2 class="rv d1">Resultados que<br />aparecem na <span class="grad">tela</span>.</h2>
+      <p class="sub rv d2">Vídeos produzidos para empresas de Fortaleza e produções autorais cinematográficas, em formato horizontal, conduzidas por imagem e cor.</p>
+
+      <div class="screen" id="showreel" role="button" tabindex="0" aria-label="Assistir ampliado: RarosTech">
+        <video class="video-bg" muted loop playsinline preload="none" poster="asset-35db3611bf.jpg" data-src="asset-c07a050035.mp4" aria-hidden="true" tabindex="-1"></video>
+        <div class="video-shade"></div>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <div class="screen-hud">
+          <span class="rec"><i></i>REC</span>
+          <span class="tc" data-tc>00:00:00:00</span>
+          <span>DESTAQUE · CLIENTE</span>
+        </div>
+        <div class="screen-title">
+          <div class="t">RAROSTECH</div>
+          <div class="s">Produção para empresa de manutenção eletrônica · selecione para assistir em tela ampliada</div>
+          <div class="screen-metrics">646 Views · 25 Likes · 6 Comments</div>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar trabalhos">
+        <button class="chip on" data-filter="todos">Todos</button>
+        <button class="chip" data-filter="cliente">Para clientes</button>
+        <button class="chip" data-filter="autoral">Autoral</button>
+      </div>
+
+      <div class="frames" id="frames"></div>
+
+      <p class="work-note rv">Selecione qualquer produção para assistir nesta página, com som. Acompanhe também o perfil <a href="https://www.instagram.com/ruanbarbosa.films/" target="_blank" rel="noopener">@ruanbarbosa.films</a>.</p>
+    </div>
+  </section>
+
+  <!-- PROVA -->
+  <section class="proof">
+    <div class="wrap proof-grid">
+      <div class="rv">
+        <span class="kicker">Prova, não promessa</span>
+        <div class="big-number" style="margin-top:30px"><span data-count="1401">0</span></div>
+        <div class="unit">Views</div>
+        <p class="sub">Alcançadas em uma única colaboração de Natal para uma loja de calçados de Fortaleza. Conteúdo comercial planejado para gerar alcance. O resultado confirma.</p>
+      </div>
+      <div class="proof-card rv d2">
+        <h3>Mais 1 Sapato: colaboração de Natal</h3>
+        <p>Foram produzidos dois vídeos para a loja; a colaboração de Natal alcançou 1.401 Views · 50 Likes · 11 Comments. O resultado decorre de um conteúdo concebido para reter atenção e fortalecer a presença da marca.</p>
+        <div class="who">
+          <div class="avatar" aria-hidden="true">+1</div>
+          <div><b>Mais 1 Sapato</b><span>Calçados e acessórios · Fortaleza</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section id="processo">
+    <div class="wrap">
+      <div class="center">
+        <div class="rv"><span class="kicker">Como funciona</span></div>
+        <h2 class="rv d1">Do seu negócio<br />ao <span class="grad">público certo</span></h2>
+        <p class="sub rv d2">Processo direto e profissional, sem exigir conhecimento técnico da sua equipe. Você apresenta o negócio; a produção é conduzida integralmente por mim.</p>
+      </div>
+      <div class="steps">
+        <article class="step rv">
+          <div class="num"><span class="sr-only">01</span><svg viewBox="0 0 100 60" aria-hidden="true" focusable="false"><ellipse cx="24" cy="30" rx="20" ry="26"/><path d="M58 20 L72 10 V50"/></svg></div>
+          <h3>Captação no seu negócio</h3>
+          <p>A captação é realizada no local, com estrutura móvel profissional, registrando produto, ambiente e bastidores: os elementos que despertam interesse e geram visita.</p>
+        </article>
+        <article class="step rv d1">
+          <div class="num"><span class="sr-only">02</span><svg viewBox="0 0 100 60" aria-hidden="true" focusable="false"><ellipse cx="24" cy="30" rx="20" ry="26"/><path d="M56 19 C56 9 63 4 71 4 C81 4 88 9 88 17 C88 28 60 38 56 50 H90"/></svg></div>
+          <h3>Edição e cor cinematográfica</h3>
+          <p>Edição com ritmo preciso, cor cinematográfica a partir da captação em Log e estrutura narrativa orientada à retenção até o último segundo.</p>
+        </article>
+        <article class="step rv d2">
+          <div class="num"><span class="sr-only">03</span><svg viewBox="0 0 100 60" aria-hidden="true" focusable="false"><ellipse cx="24" cy="30" rx="20" ry="26"/><path d="M58 13 C64 6 72 4 79 6 C86 8 90 13 89 19 C88 26 82 29 74 30 C82 31 88 34 90 40 C92 48 86 55 77 56 C68 57 61 53 58 47"/></svg></div>
+          <h3>Pronto para publicar</h3>
+          <p>Entrega no formato adequado a cada canal, com legenda quando incluída no serviço contratado. Na gestão de conteúdo, a publicação também é realizada por mim.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="pricing" id="servicos">
+    <div class="wrap">
+      <div class="center">
+        <div class="rv"><span class="kicker">Serviços</span></div>
+        <h2 class="rv d1">Quatro formatos<br />de <span class="grad">contratação</span></h2>
+        <p class="sub rv d2">Cada empresa e cada evento possuem uma necessidade específica. O orçamento é elaborado sob medida, conforme escopo, frequência de produção e deslocamento em Fortaleza. Selecione o formato adequado e solicite uma proposta.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan rv">
+          <div class="plan-name">Produção audiovisual</div>
+          <p class="plan-desc">Produção única de alto impacto para lançamentos, campanhas e datas estratégicas, sem compromisso mensal.</p>
+          <div class="plan-scope"><b>1 vídeo</b><span>PRONTO PARA PUBLICAR</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Captação realizada no seu negócio</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Edição estruturada para retenção do início ao fim</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cor cinematográfica a partir do Log</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Entrega no formato adequado ao canal</li>
+          </ul>
+          <p class="plan-for"><b>Indicado para:</b> validar a produção, lançar um produto ou aproveitar uma data estratégica do calendário.</p>
+          <a class="btn" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20tenho%20interesse%20no%20servi%C3%A7o%20de%20produ%C3%A7%C3%A3o%20audiovisual.%20Gostaria%20de%20receber%20um%20or%C3%A7amento%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Solicitar orçamento pelo WhatsApp: produção audiovisual">Solicitar orçamento</a>
+        </article>
+
+        <article class="plan rv d1">
+          <div class="plan-name">Produção audiovisual mensal</div>
+          <p class="plan-desc">Produção audiovisual contínua para a sua empresa: vídeos semanais com constância e qualidade, sem nenhuma demanda operacional para a sua equipe.</p>
+          <div class="plan-scope"><b>8 vídeos / mês</b><span>CAPTAÇÃO · EDIÇÃO · COR</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Captações planejadas no seu negócio</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Edição completa de todos os vídeos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Frequência semanal para manter o perfil ativo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cor cinematográfica a partir do Log em cada entrega</li>
+          </ul>
+          <p class="plan-for"><b>Indicado para:</b> empresas que necessitam de vídeos de qualidade toda semana, sem assumir a produção internamente.</p>
+          <a class="btn" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20tenho%20interesse%20no%20pacote%20de%20produ%C3%A7%C3%A3o%20audiovisual%20mensal%2C%20com%20oito%20v%C3%ADdeos%20por%20m%C3%AAs.%20Gostaria%20de%20receber%20um%20or%C3%A7amento%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Solicitar orçamento pelo WhatsApp: produção audiovisual mensal">Solicitar orçamento</a>
+        </article>
+
+        <article class="plan rv d2">
+          <div class="plan-name">Gestão de conteúdo</div>
+          <p class="plan-desc">O pacote completo do mês: videomaker, filmmaker e social media inclusos em um único contrato, da captação dos vídeos à postagem no perfil.</p>
+          <div class="plan-scope"><b>8 vídeos e 4 posts</b><span>VIDEOMAKER · FILMMAKER · SOCIAL MEDIA</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Videomaker e filmmaker inclusos, com captação, edição e cor cinematográfica nos 8 vídeos do mês</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Social media incluso, com o planejamento das publicações do perfil</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>2 carrosséis e 2 posts estáticos por mês</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>2 visitas de captação, legendas escritas e postagem agendada</li>
+          </ul>
+          <p class="plan-for"><b>Indicado para:</b> empresas que desejam o perfil ativo e profissional durante todo o mês, sem dedicar tempo à produção de conteúdo.</p>
+          <a class="btn" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20tenho%20interesse%20no%20pacote%20de%20gest%C3%A3o%20de%20conte%C3%BAdo%2C%20com%20videomaker%2C%20filmmaker%20e%20social%20media%20inclusos.%20Gostaria%20de%20receber%20um%20or%C3%A7amento%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Solicitar orçamento pelo WhatsApp: gestão de conteúdo">Solicitar orçamento</a>
+        </article>
+
+        <article class="plan plan-wide rv">
+          <div class="plan-name">Story Maker</div>
+          <p class="plan-desc">Cobertura em tempo real de casamentos, aniversários e festas, com conteúdo produzido e publicado durante o próprio evento, enquanto a celebração acontece.</p>
+          <div class="plan-scope"><b>Cobertura ao vivo</b><span>CASAMENTOS · ANIVERSÁRIOS · FESTAS</span></div>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Registro dos principais momentos durante todo o evento</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Stories produzidos e publicados em tempo real</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Olhar de filmmaker na captação, com imagem e cor cuidadas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#b08a35"/><path d="M8 12.5l2.6 2.6L16 9.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cobertura discreta, sem interromper o andamento da festa</li>
+          </ul>
+          <p class="plan-for"><b>Indicado para:</b> casamentos, aniversários e festas que merecem ser acompanhados ao vivo também por quem não pôde estar presente.</p>
+          <a class="btn" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20tenho%20interesse%20no%20servi%C3%A7o%20de%20Story%20Maker%20para%20um%20evento.%20Gostaria%20de%20receber%20um%20or%C3%A7amento.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Solicitar orçamento pelo WhatsApp: Story Maker">Solicitar orçamento</a>
+        </article>
+      </div>
+      <p class="plans-note rv">Atendimento em Fortaleza. Descreva pelo WhatsApp a necessidade atual da sua empresa ou do seu evento e receba uma proposta elaborada para o seu caso, sem compromisso.</p>
+    </div>
+  </section>
+
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="wrap">
+      <div class="about-grid">
+        <figure class="about-photo rv">
+          <div class="photo-clip"><img src="asset-2642b65c6d.jpg" alt="Ruan Barbosa filmando com o celular em Fortaleza" width="1206" height="803" loading="lazy" decoding="async" /></div>
+          <span class="about-photo-tag">FORTALEZA · CE</span>
+          <figcaption class="about-photo-plate">
+            <b>Ruan Barbosa</b>
+            <span>FILMMAKER · VIDEOMAKER</span>
+          </figcaption>
+        </figure>
+        <div>
+          <div class="rv"><span class="kicker">Sobre</span></div>
+          <h2 class="rv d1">Produção audiovisual com<br /><span class="grad">direção e resultado</span>.</h2>
+          <p class="sub rv d2">Sou Ruan Barbosa, filmmaker e videomaker em Fortaleza. Conduzo captação, edição e cor de forma integral, com experiência no atendimento a empresas e foco em conteúdo que fortalece a marca e impulsiona vendas.</p>
+        </div>
+      </div>
+      <div class="timeline">
+          <div class="tl rv">
+            <div class="when">CAPTAÇÃO</div>
+            <div class="dotline"><i></i></div>
+            <div><h4>Produção realizada no local</h4>
+            <p>Captação executada diretamente na empresa, com planejamento de cenas orientado ao produto, ao ambiente e à experiência do cliente.</p></div>
+          </div>
+          <div class="tl rv d1">
+            <div class="when">EDIÇÃO · COR</div>
+            <div class="dotline"><i></i></div>
+            <div><h4>Finalização cinematográfica</h4>
+            <p>Edição precisa e tratamento de cor a partir da captação em Log, com padrão visual consistente em todas as entregas.</p></div>
+          </div>
+          <div class="tl rv d2">
+            <div class="when">RESULTADO</div>
+            <div class="dotline"><i></i></div>
+            <div><h4>Conteúdo orientado a vendas</h4>
+            <p>Cada produção é estruturada para reter atenção, valorizar a oferta e converter audiência em oportunidade comercial para a empresa.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <div class="rv"><span class="kicker">Agenda aberta</span></div>
+      <h2 class="rv d1">Vamos<br /><span class="grad">produzir?</span></h2>
+      <p class="sub rv d2" style="margin-left:auto;margin-right:auto">Entre em contato pelo WhatsApp, descreva a necessidade da sua empresa e receba uma proposta sob medida.</p>
+      <div class="rv d3">
+        <a class="btn" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="Solicitar orçamento pelo WhatsApp">Solicitar orçamento
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7" stroke="#171106" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="contacts">
+        <span class="contacts-label rv">CONTATOS</span>
+        <a class="contact contact-top rv d1" href="https://www.instagram.com/ruanbarbosa.films/" target="_blank" rel="noopener" aria-label="Instagram de Ruan Barbosa">
+          <span class="cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.73 1.69 4.88 4.88.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.15 3.18-1.63 4.73-4.88 4.88-1.3.06-1.64.07-4.9.07s-3.6 0-4.9-.07c-3.25-.15-4.73-1.7-4.88-4.88C2.2 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85C2.42 3.96 3.9 2.42 7.15 2.27 8.4 2.2 8.8 2.2 12 2.2Zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2Zm0 10.06a3.96 3.96 0 1 1 0-7.92 3.96 3.96 0 0 1 0 7.92Zm6.35-11.73a1.43 1.43 0 1 0 0 2.85 1.43 1.43 0 0 0 0-2.85Z"/></svg></span>
+          <span><span class="clabel">INSTAGRAM</span><span class="cvalue">@ruanbarbosa.films</span></span>
+          <svg class="carrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <div class="contact-row">
+          <a class="contact rv d2" href="https://wa.me/5585991330192?text=Ol%C3%A1%2C%20Ruan.%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20a%20minha%20empresa.%20Pode%20me%20passar%20mais%20informa%C3%A7%C3%B5es%3F" target="_blank" rel="noopener" aria-label="WhatsApp de Ruan Barbosa: (85) 99133-0192">
+            <span class="cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg></span>
+            <span><span class="clabel">WHATSAPP</span><span class="cvalue">(85) 99133-0192</span></span>
+            <svg class="carrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="contact rv d3" href="mailto:ruanbarbosa.films@gmail.com?subject=Or%C3%A7amento%20para%20a%20minha%20empresa" aria-label="Enviar email para Ruan Barbosa">
+            <span class="cicon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.35L4.2 6.8h15.6L12 12.35ZM4 8.1V17h16V8.1l-8 5.7-8-5.7Z"/></svg></span>
+            <span><span class="clabel">EMAIL</span><span class="cvalue">ruanbarbosa.films<wbr />@gmail.com</span></span>
+            <svg class="carrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6m0 0H9m9 0v9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand"><img src="asset-23d5a3c228.png" alt="Ruan Barbosa Films" width="1409" height="362" loading="lazy" /></span>
+    <span>Produtor audiovisual · Captação, edição e cor</span>
+    <span class="mono" style="letter-spacing:.1em">© <span id="year">2026</span> Ruan Barbosa Films · FORTALEZA · CE</span>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button class="modal-close" id="modal-close" aria-label="Fechar">✕</button>
+    <div class="modal-embed">
+      <video id="modal-video" controls playsinline preload="auto"></video>
+    </div>
+    <div class="modal-body">
+      <span class="frame-tag" id="modal-tag">TRABALHO</span>
+      <h3 id="modal-title">Trabalho</h3>
+      <div class="modal-views" id="modal-views"></div>
+      <p id="modal-desc"></p>
+      <div class="modal-actions">
+        <a class="btn small" id="modal-link" href="https://www.instagram.com/ruanbarbosa.films/" target="_blank" rel="noopener">Ver no Instagram</a>
+        <button class="btn small ghost" id="modal-back">Voltar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var coarse = window.matchMedia("(pointer: coarse)").matches;
+
+  /* loader + hero entrance */
+  var loader = document.getElementById("loader");
+  function ready(){
+    document.body.classList.add("ready");
+    if(loader) loader.classList.add("done");
+  }
+  if(reduced){ ready(); }
+  else { window.setTimeout(ready, 1180); }
+
+  /* work frames */
+  var works = [
+    {cls:"f1", cat:"cliente", tag:"CLIENTE", title:"Um Tantinho do Céu",
+     desc:"Produção para cliente, com registro do presépio infantil.",
+     long:"Produção para o Um Tantinho do Céu, com registro do presépio infantil. É a produção mais assistida do portfólio, com 2.367 Views.",
+     views:"2.367 Views · 86 Likes · 13 Comments",
+     video:"asset-c56371e106.mp4", poster:"asset-57b8b5e639.jpg", url:"https://www.instagram.com/reel/DfxOdaTgWgT/"},
+    {cls:"f2", cat:"cliente", tag:"CLIENTE · VAREJO", title:"Mais 1 Sapato: Natal",
+     desc:"Colaboração de Natal para loja de calçados de Fortaleza.",
+     long:"Foram produzidos dois vídeos para a Mais 1 Sapato; a colaboração de Natal alcançou 1.401 Views. Produção de varejo concebida para reter atenção, com destaque para o produto e o clima da data.",
+     views:"1.401 Views · 50 Likes · 11 Comments",
+     video:"asset-a52f73cfd1.mp4", poster:"asset-b84a21b8f1.jpg", url:"https://www.instagram.com/reel/Dg7qqByArfq/"},
+    {cls:"f5", cat:"cliente", tag:"CLIENTE · EVENTOS", title:"Casa Vilarejo",
+     desc:"Produção para espaço de casamentos e festas na Barra, em Fortaleza.",
+     long:"Produção realizada para a Casa Vilarejo (@casavilarejo.ce), espaço de casamentos e festas localizado na Barra, em Fortaleza. Captação e edição de Ruan Barbosa, em conteúdo concebido para valorizar o espaço e fortalecer sua presença digital.",
+     views:"1.781 Views · 35 Likes · 2 Comments",
+     video:"asset-7b9a81603e.mp4", poster:"asset-2eaf7edd23.jpg", url:"https://www.instagram.com/reel/De7np8GMBY7/"},
+    {cls:"f6", cat:"cliente", tag:"CLIENTE · SERVIÇO", title:"RarosTech", wide:true,
+     desc:"Produção para empresa de manutenção eletrônica, em formato horizontal.",
+     long:"Produção para a RarosTech, empresa de manutenção eletrônica, em formato horizontal. O serviço é apresentado com clareza e precisão, fortalecendo a credibilidade da marca perante o cliente.",
+     views:"646 Views · 25 Likes · 6 Comments",
+     video:"asset-c07a050035.mp4", poster:"asset-35db3611bf.jpg", url:"https://www.instagram.com/reel/DgD8xEvxn2U/"},
+    {cls:"f7", cat:"cliente", tag:"ELEVA BUSINESS · FESTIVAL", title:"GKC Preá",
+     desc:"Cobertura do Festival GKC Velas Preá, produzida no período de atuação na Eleva Business.",
+     long:"Vídeo produzido para o perfil do GKC Preá durante o Festival GKC Velas Preá, realizado de 16 a 20 de setembro de 2026. Captação, edição e publicação de Ruan Barbosa, no período em que trabalhava na Eleva Business.",
+     views:"",
+     video:"asset-054a616fc6.mp4", poster:"asset-88d849d575.jpg", url:"https://www.instagram.com/reel/Ddbr6vfRI_7/"},
+    {cls:"f3", cat:"autoral", tag:"AUTORAL", title:"A arte das cores",
+     desc:"A cor cinematográfica como protagonista, sem narração.",
+     long:"Produção autoral em que a cor cinematográfica assume o protagonismo, sem narração. Demonstra o padrão visual aplicado às produções para clientes.",
+     views:"2.260 Views · 184 Likes · 1 Comments",
+     video:"asset-8ed577e99d.mp4", poster:"asset-5bbcccf151.jpg", wide:true, url:"https://www.instagram.com/reel/DgOPGjJg9x5/"},
+    {cls:"f4", cat:"autoral", tag:"AUTORAL", title:"Canindé, Ceará",
+     desc:"Produção autoral cinematográfica realizada em Canindé.",
+     long:"Produção autoral realizada em Canindé, no Ceará, conduzida por imagem e cor, sem narração. Representa o padrão cinematográfico que orienta o trabalho comercial.",
+     views:"1.963 Views · 162 Likes · 2 Comments",
+     video:"asset-c193a5e49c.mp4", poster:"asset-c1cc215cb5.jpg", wide:true, url:"https://www.instagram.com/reel/Dg7-de7RsvX/"}
+  ];
+  var framesEl = document.getElementById("frames");
+  works.forEach(function(w, idx){
+    var b = document.createElement("div");
+    b.className = "frame " + w.cls;
+    b.setAttribute("role", "button");
+    b.setAttribute("tabindex", "0");
+    b.setAttribute("data-cat", w.cat);
+    b.setAttribute("aria-label", "Abrir trabalho: " + w.title);
+    b.innerHTML =
+      "<video class='video-bg' muted loop playsinline preload='none' poster='" + w.poster + "' data-src='" + w.video + "' aria-hidden='true' tabindex='-1'></video>" +
+      "<div class='video-shade'></div>" +
+      "<span class='frame-rec'><i></i>REC</span>" +
+      "<div class='frame-meta'>" +
+        "<span class='frame-tag'>" + w.tag + "</span>" +
+        "<h3>" + w.title + "</h3><p>" + w.desc + "</p>" +
+        (w.views ? "<div class='views'>" + w.views + "</div>" : "") +
+      "</div>";
+    b.addEventListener("click", function(){ openModal(w); });
+    b.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(w); }
+    });
+    framesEl.appendChild(b);
+  });
+
+  /* filters */
+  var chips = document.querySelectorAll(".chip");
+  chips.forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chips.forEach(function(c){ c.classList.remove("on"); });
+      chip.classList.add("on");
+      var f = chip.getAttribute("data-filter");
+      document.querySelectorAll(".frame").forEach(function(fr){
+        var show = (f === "todos" || fr.getAttribute("data-cat") === f);
+        fr.classList.toggle("hide", !show);
+        if(show){
+          fr.classList.remove("pop");
+          void fr.offsetWidth;
+          fr.classList.add("pop");
+        }
+      });
+    });
+  });
+
+  /* modal */
+  var modal = document.getElementById("modal");
+  var modalTitle = document.getElementById("modal-title");
+  var modalDesc = document.getElementById("modal-desc");
+  var modalTag = document.getElementById("modal-tag");
+  var modalViews = document.getElementById("modal-views");
+  var modalVideo = document.getElementById("modal-video");
+  var modalLink = document.getElementById("modal-link");
+  function pausePreviews(){
+    document.querySelectorAll(".video-bg").forEach(function(v){ if(!v.paused) v.pause(); });
+  }
+  function resumePreviews(){
+    if(reduced) return;
+    document.querySelectorAll(".video-bg").forEach(function(v){
+      var r = v.getBoundingClientRect();
+      if(v.getAttribute("src") && r.bottom > 0 && r.top < window.innerHeight){
+        v.muted = true;
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+      }
+    });
+  }
+  function openModal(w){
+    modalTitle.textContent = w.title;
+    modalDesc.textContent = w.long;
+    modalTag.textContent = w.tag;
+    modalViews.textContent = w.views || "";
+    modalViews.style.display = w.views ? "" : "none";
+    modalLink.href = w.url;
+    pausePreviews();
+    modalVideo.poster = w.poster || "";
+    modalVideo.src = w.video;
+    modalVideo.muted = false;
+    var p = modalVideo.play(); if(p && p.catch) p.catch(function(){});
+    modal.querySelector(".modal-card").classList.toggle("wide", !!w.wide);
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modal-close").focus();
+  }
+  function closeModal(){
+    if(!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    modalVideo.pause();
+    modalVideo.removeAttribute("src");
+    modalVideo.load();
+    resumePreviews();
+  }
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("modal-back").addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeModal(); });
+
+  var showreel = document.getElementById("showreel");
+  function openShowreel(){
+    openModal({title:"RarosTech: manutenção eletrônica", tag:"CLIENTE · SERVIÇO", wide:true,
+      views:"646 Views · 25 Likes · 6 Comments",
+      video:"asset-c07a050035.mp4", poster:"asset-35db3611bf.jpg",
+      url:"https://www.instagram.com/reel/DgD8xEvxn2U/",
+      long:"Produção para a RarosTech, empresa de manutenção eletrônica, em formato horizontal. O serviço é apresentado com clareza e precisão, fortalecendo a credibilidade da marca perante o cliente."});
+  }
+  showreel.addEventListener("click", openShowreel);
+  showreel.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){ e.preventDefault(); openShowreel(); }
+  });
+
+  /* prévias mudas dos cards e da tela destaque: só carregam e tocam
+     quando estão visíveis; fora da tela, pausam */
+  var previewIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      var v = en.target;
+      if(en.isIntersecting){
+        if(reduced || modal.classList.contains("open")) return;
+        if(!v.getAttribute("src")) v.src = v.getAttribute("data-src");
+        v.muted = true;
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+      } else if(!v.paused){ v.pause(); }
+    });
+  }, {threshold:.25});
+  document.querySelectorAll(".video-bg").forEach(function(v){ previewIO.observe(v); });
+
+  /* reveal on scroll */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold:.08, rootMargin:"0px 0px 160px 0px"});
+  io.observe(framesEl);
+  window.setTimeout(function(){ framesEl.classList.add("in"); }, 5000);
+
+  /* counters */
+  function fmt(n){ return n.toLocaleString("pt-BR"); }
+  function runCounter(el){
+    if(el.getAttribute("data-done")) return;
+    el.setAttribute("data-done","1");
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if(reduced){ el.textContent = fmt(target); return; }
+    var t0 = null, dur = 1600;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(Math.round(target * eased));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      cio.unobserve(en.target);
+      runCounter(en.target);
+    });
+  }, {threshold:.4, rootMargin:"0px 0px 120px 0px"});
+  document.querySelectorAll("[data-count]").forEach(function(el){ cio.observe(el); });
+  window.setTimeout(function(){
+    document.querySelectorAll("[data-count]").forEach(runCounter);
+  }, 5200);
+
+  /* running timecode */
+  var tcs = document.querySelectorAll("[data-tc]");
+  var start = Date.now();
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tickTc(){
+    var el = Date.now() - start;
+    var f = Math.floor((el % 1000) / 1000 * 24);
+    var s = Math.floor(el / 1000) % 60;
+    var m = Math.floor(el / 60000) % 60;
+    var h = Math.floor(el / 3600000);
+    var str = pad(h) + ":" + pad(m) + ":" + pad(s) + ":" + pad(f);
+    tcs.forEach(function(t){ t.textContent = str; });
+  }
+  tickTc();
+  if(!reduced) window.setInterval(tickTc, coarse ? 100 : 42);
+
+  /* tilt dos frames (fine pointers only); cursor normal do navegador */
+  if(window.matchMedia("(pointer:fine)").matches && !reduced){
+    document.querySelectorAll(".frame").forEach(function(fr){
+      fr.addEventListener("mousemove", function(e){
+        var r = fr.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        fr.style.transform = "perspective(900px) rotateY(" + (x * 9) + "deg) rotateX(" + (-y * 9) + "deg) translateY(-4px)";
+      });
+      fr.addEventListener("mouseleave", function(){ fr.style.transform = ""; });
+    });
+  }
+
+
+  /* reveal: marca .in ao entrar (fallback + linha da timeline) */
+  var rio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); rio.unobserve(en.target); }
+    });
+  }, {threshold:.12, rootMargin:"0px 0px 60px 0px"});
+  document.querySelectorAll(".rv").forEach(function(el){ rio.observe(el); });
+
+  /* link ativo + parallax do hero */
+  var heroInner = document.querySelector(".hero-inner");
+  var heroBox = document.querySelector(".hero");
+  function onScrollFx(){
+    var y = window.scrollY;
+    if(heroInner && heroBox && !reduced){
+      /* progresso pela altura real do hero (no celular ele é mais curto
+         que a tela) e deslocamento curto: os botões acompanham a rolagem
+         sem cruzar a fronteira do segmento nem serem cortados */
+      var p = Math.min(y / Math.max(heroBox.offsetHeight, 1), 1);
+      var shift = coarse ? 18 : 38;
+      heroInner.style.setProperty("--sy", (p * shift) + "px");
+      heroInner.style.setProperty("--hero-o", String(1 - p * .55));
+    }
+  }
+  window.addEventListener("scroll", onScrollFx, {passive:true});
+  onScrollFx();
+
+  var navMap = {};
+  document.querySelectorAll(".nav-links a").forEach(function(a){
+    navMap[a.getAttribute("href").slice(1)] = a;
+  });
+  var sio = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting && navMap[en.target.id]){
+        Object.keys(navMap).forEach(function(k){ navMap[k].classList.remove("active"); });
+        navMap[en.target.id].classList.add("active");
+      }
+    });
+  }, {rootMargin:"-38% 0px -52% 0px"});
+  ["trabalhos","processo","servicos","sobre"].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) sio.observe(el);
+  });
+
+  /* poeira dourada flutuando pela página */
+  var dust = document.getElementById("dust");
+  if(dust && !reduced){
+    var dctx = dust.getContext("2d");
+    var parts = [], dw = 0, dh = 0;
+    function dustSize(){
+      dw = dust.width = window.innerWidth;
+      dh = dust.height = window.innerHeight;
+    }
+    dustSize();
+    window.addEventListener("resize", dustSize);
+    var count = coarse ? Math.min(18, Math.floor(window.innerWidth / 22)) : Math.min(46, Math.floor(window.innerWidth / 26));
+    for(var pi=0; pi<count; pi++){
+      parts.push({
+        x: Math.random(), y: Math.random(),
+        r: .8 + Math.random() * 2.1,
+        vy: .00016 + Math.random() * .0004,
+        sway: Math.random() * Math.PI * 2,
+        swaySp: .004 + Math.random() * .01,
+        a: .18 + Math.random() * .5
+      });
+    }
+    var lastDust = 0;
+    (function dustLoop(ts){
+      requestAnimationFrame(dustLoop);
+      if(document.hidden) return;
+      if(coarse && ts - lastDust < 33) return;
+      lastDust = ts;
+      dctx.clearRect(0, 0, dw, dh);
+      for(var pj=0; pj<parts.length; pj++){
+        var pt = parts[pj];
+        pt.y -= pt.vy;
+        pt.sway += pt.swaySp;
+        if(pt.y < -0.02){ pt.y = 1.02; pt.x = Math.random(); }
+        var px = (pt.x + Math.sin(pt.sway) * .012) * dw;
+        var py = pt.y * dh;
+        var tw = .65 + Math.sin(pt.sway * 2.4) * .35;
+        dctx.beginPath();
+        dctx.arc(px, py, pt.r, 0, Math.PI * 2);
+        dctx.fillStyle = "rgba(217,185,106," + (pt.a * tw).toFixed(3) + ")";
+        dctx.shadowColor = "rgba(176,138,53,.9)";
+        dctx.shadowBlur = coarse ? 0 : 9;
+        dctx.fill();
+      }
+    })(0);
+  }
+
+  /* spotlight + botões magnéticos + parallax do mouse no hero (ponteiro fino) */
+  if(window.matchMedia("(pointer:fine)").matches && !reduced){
+    document.querySelectorAll(".step, .plan, .proof-card").forEach(function(card){
+      card.addEventListener("mousemove", function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      });
+    });
+    document.querySelectorAll(".btn").forEach(function(btn){
+      btn.addEventListener("mousemove", function(e){
+        var r = btn.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = "translate(" + (dx * .16) + "px," + (dy * .28 - 2) + "px) scale(1.02)";
+      });
+      btn.addEventListener("mouseleave", function(){ btn.style.transform = ""; });
+    });
+    /* tilt suave no card de prova */
+    var proofCard = document.querySelector(".proof-card");
+    if(proofCard){
+      proofCard.addEventListener("mousemove", function(e){
+        var r = proofCard.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        proofCard.style.transform = "perspective(1000px) rotateY(" + (x * 6) + "deg) rotateX(" + (-y * 6) + "deg) translateY(-4px)";
+      });
+      proofCard.addEventListener("mouseleave", function(){ proofCard.style.transform = ""; });
+    }
+  }
+
+  /* menu mobile: três barrinhas com animação de abrir/fechar */
+  var menuBtn = document.getElementById("menu-btn");
+  var mobileMenu = document.getElementById("mobile-menu");
+  var menuTimer = null;
+  function setMenu(open){
+    if(!menuBtn || !mobileMenu) return;
+    window.clearTimeout(menuTimer);
+    if(open){
+      mobileMenu.classList.remove("closing");
+      mobileMenu.classList.add("open");
+    } else if(mobileMenu.classList.contains("open")){
+      mobileMenu.classList.add("closing");
+      menuTimer = window.setTimeout(function(){
+        mobileMenu.classList.remove("open");
+        mobileMenu.classList.remove("closing");
+      }, 340);
+    }
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  }
+  if(menuBtn && mobileMenu){
+    menuBtn.addEventListener("click", function(){
+      setMenu(!mobileMenu.classList.contains("open"));
+    });
+    mobileMenu.querySelectorAll("a").forEach(function(a){
+      a.addEventListener("click", function(){ setMenu(false); });
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape") setMenu(false);
+    });
+    window.addEventListener("resize", function(){
+      if(window.innerWidth > 940) setMenu(false);
+    });
+  }
+
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
